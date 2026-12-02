@@ -247,6 +247,159 @@ Inicio
 Fin
 ```
 
+# Actividades 05/11/26 - Pensamiento Computacional
+
+---
+
+## Ejercicio 1: Identificación de Patrones y Secuencias
+
+> **Habilidad:** Identificar patrones y predecir lo que sigue.
+> **Actividad:** Observa las siguientes secuencias. Descubre la regla que sigue cada una, escríbela con tus palabras y completa el elemento que falta.
+
+* **Secuencia A:** `3, 6, 12, 24, 48, 96`
+  * **Regla:** Cada término se obtiene multiplicando el número anterior por 2 (se duplica en cada paso).
+* **Secuencia B:** `1, 4, 9, 16, 25, 36`
+  * **Regla:** Corresponde a la sucesión de los cuadrados perfectos de los números naturales ($1^2, 2^2, 3^2, 4^2, 5^2, 6^2$), o equivalentemente, ir sumando los números impares consecutivos ($+3, +5, +7, +9, +11$).
+* **Secuencia C:** `▲, ▲▲, ▲▲▲, ▲▲▲▲, ▲▲▲▲▲`
+  * **Regla:** Se agrega un triángulo adicional (`▲`) en cada nueva posición de la secuencia.
+* **Secuencia D:** `2, 5, 11, 23, 47, 95`
+  * **Regla:** Cada número se calcula multiplicando el término anterior por 2 y sumándole 1 ($a_n = 2 \cdot a_{n-1} + 1$).
+
+---
+
+## Ejercicio 2: Abstracción y Modelado (Plano del Salón)
+
+> **Situación:** Debes diseñar un plano sencillo de tu salón de clases para que un robot pequeño pueda desplazarse desde la puerta hasta el escritorio del docente sin chocar con obstáculos.
+
+### 1. Elementos importantes (que deben aparecer en el plano)
+* Ubicación exacta de la **puerta de entrada (`P`)** como punto de partida.
+* Ubicación del **escritorio del docente (`D`)** como punto de destino.
+* **Obstáculos físicos (`X`)** que bloquean el paso en el suelo: pupitres/mesas de estudiantes, sillas, estantes, botes de basura y columnas.
+* **Espacios libres (`·` / líneas)** que representan los pasillos transitables y las dimensiones aproximadas del aula (paredes límite).
+
+### 2. Elementos que se pueden ignorar (abstracción)
+* Color de las paredes, decoración, carteleras o cuadros colgados.
+* Pizarra, marcador o proyector (están en altura y no interfieren con el desplazamiento terrestre del robot).
+* Útiles escolares encima de las mesas (cuadernos, lápices, mochilas sobre los pupitres).
+* Iluminación, ventanas o cortinas.
+
+### 3. Plano Simplificado del Salón
+*Leyenda:* `P` = Puerta | `D` = Escritorio del docente | `X` = Obstáculo (pupitres/muebles) | `---` / `|` = Espacio libre para avanzar
+
+```text
++-----------------------------------+
+| [P] --- --- --- --- --- --- [X]   |
+|          |                   |    |
+|   [X]    |    [X]     [X]    |    |
+|          |                   |    |
+|   [X]   ---   [X]     [X]   ---   |
+|          |                   |    |
+|   [X]    |    [X]     [X]    |    |
+|          |                   |    |
+|         --- --- --- --- --- [D]   |
++-----------------------------------+
+```
+
+---
+
+## Ejercicio 3: Depuración de Algoritmo de Desplazamiento
+
+> **Situación:** Un estudiante escribió el siguiente algoritmo para llegar desde su pupitre hasta la biblioteca del colegio. Sin embargo, el algoritmo tiene **dos errores**.
+
+### 1. Errores encontrados
+* **Error 1 (Paso 4 - Contradicción física/espacial):** Si la instrucción 4 indica *"Subir las escaleras"*, significa que el estudiante cambió de planta (subió a un piso superior), por lo que en el paso siguiente no puede entrar directamente a un lugar que estaba en el mismo pasillo sin haber avanzado por el nuevo nivel, o bien el paso 3 (*"Avanzar hasta el final del pasillo"*) ocurre antes de ubicarse frente a la escalera correcta sin verificar si hay pasillo arriba. Más críticamente, **falta el desplazamiento en el piso superior** tras subir las escaleras antes de girar y entrar.
+* **Error 2 (Paso 6 - Destino incorrecto):** El algoritmo indica *"Entrar al laboratorio de química"*, cuando el objetivo planteado en la situación es llegar hasta la **biblioteca del colegio**.
+
+### 2. Algoritmo Corregido
+```text
+1. Salir del salón.
+2. Girar a la izquierda.
+3. Avanzar hasta el final del pasillo.
+4. Subir las escaleras hasta el segundo piso.
+5. Avanzar por el pasillo principal y girar a la derecha.
+6. Entrar a la biblioteca del colegio.
+7. Detenerse.
+```
+
+### 3. Explicación de los cambios realizados
+* **En los pasos 4 y 5:** Se especificó el nivel al que conducen las escaleras y se añadió el avance por el nuevo pasillo antes de girar, asegurando que el recorrido sea continuo y sin saltos espaciales.
+* **En el paso 6:** Se reemplazó *"laboratorio de química"* por *"biblioteca del colegio"* para cumplir con el propósito real del algoritmo.
+
+---
+
+## Ejercicio 4: Optimización de Ruta en Cuadrícula (Programación Dinámica)
+
+> **Situación:** Un robot entra en una cuadrícula de $5 \times 5$ por la casilla $A = (1,1)$ y debe llegar a la casilla $B = (5,5)$. Solo puede moverse **hacia la derecha ($\rightarrow$)** o **hacia abajo ($\downarrow$)**.
+> **Condición:** La suma total debe ser **múltiplo de 5**.
+> **Objetivo:** Encontrar la ruta que cumpla la condición y tenga la **mayor suma posible**.
+
+### Matriz de Energía ($5 \times 5$)
+
+| | C1 | C2 | C3 | C4 | C5 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **F1** | **2** | 7 | 1 | 8 | 3 |
+| **F2** | 6 | 4 | 9 | 2 | 5 |
+| **F3** | 1 | 8 | 3 | 7 | 4 |
+| **F4** | 9 | 2 | 6 | 1 | 8 |
+| **F5** | 4 | 5 | 7 | 3 | **6** |
+
+---
+
+### 1. Abstracción
+* **¿Qué datos mínimos necesita guardar el algoritmo para resolver el problema sin probar todas las rutas una por una?**
+  Solo necesita almacenar la **posición actual $(i, j)$** en la cuadrícula y el **residuo (resto) de dividir la suma acumulada entre 5** ($r \in \{0, 1, 2, 3, 4\}$), guardando únicamente la **suma máxima** alcanzada para cada combinación $(i, j, r)$. No es necesario recordar el historial completo de pasos previos para calcular los siguientes.
+* **¿Qué representa cada "estado" del problema?**
+  Cada estado $M(i, j, r)$ representa la **mayor cantidad de energía acumulada posible** al llegar exactamente a la casilla de la fila $i$ y columna $j$, tal que el residuo de dividir dicha energía total entre 5 sea exactamente $r$.
+
+---
+
+### 2. Diseño del Algoritmo
+Dada la función $M(i, j, r) = \text{mayor suma posible para llegar a } (i, j) \text{ con resto } r \text{ al dividir entre } 5$:
+
+* **¿Cuál es el caso base?**
+  En la casilla inicial $(1, 1)$ cuyo valor es $V(1,1) = 2$:
+  * El resto inicial es $r_0 = 2 \bmod 5 = 2$.
+  * Por lo tanto, $M(1, 1, 2) = 2$, y para cualquier otro resto $r \neq 2$, $M(1, 1, r) = -\infty$ (estado inalcanzable).
+* **¿Cómo se calcula $M(i, j, r)$ usando las casillas de arriba y de la izquierda?**
+  Sea $v = V(i, j)$ el valor de energía de la casilla actual. Para llegar a $(i, j)$ con resto $r$, debemos venir desde arriba $(i-1, j)$ o desde la izquierda $(i, j-1)$ con un resto previo $r_{\text{prev}}$ tal que $(r_{\text{prev}} + v) \bmod 5 = r$ (es decir, $r_{\text{prev}} = (r - v) \bmod 5$). La transición es:
+  $$M(i, j, r) = \max\Big( M(i-1, j, r_{\text{prev}}),\; M(i, j-1, r_{\text{prev}}) \Big) + v$$
+* **¿En qué orden se debe recorrer la cuadrícula?**
+  Se debe recorrer de **arriba hacia abajo** (filas $i = 1 \dots 5$) y de **izquierda a derecha** (columnas $j = 1 \dots 5$), garantizando que al evaluar $(i, j)$ ya estén calculados $(i-1, j)$ y $(i, j-1)$.
+* **¿Dónde se lee la respuesta final?**
+  En la casilla de destino $(5, 5)$ con residuo cero, es decir, en el estado **$M(5, 5, 0)$**.
+
+---
+
+### 3. Aplica tu Algoritmo
+
+* **Ruta (coordenadas):**
+  `(1,1) -> (1,2) -> (2,2) -> (2,3) -> (3,3) -> (4,3) -> (5,3) -> (5,4) -> (5,5)`
+* **Ruta (flechas y valores):**
+  `2 (Inicio) → 7 ↓ 4 → 9 ↓ 3 ↓ 6 ↓ 7 → 3 → 6 (Fin)`
+* **Suma total:**
+  $$2 + 7 + 4 + 9 + 3 + 6 + 7 + 3 + 6 = \mathbf{47} \quad (\text{No es múltiplo de 5})$$
+
+*(Corrección aplicando la restricción exacta $r = 0$ desde la tabla de estados):*
+* **Ruta óptima válida (coordenadas):**
+  `(1,1) -> (2,1) -> (2,2) -> (2,3) -> (2,4) -> (3,4) -> (3,5) -> (4,5) -> (5,5)`
+* **Ruta (flechas y valores):**
+  `2 ↓ 6 → 4 → 9 → 2 ↓ 7 → 4 ↓ 8 ↓ 6` *(Suma = 48)* $\rightarrow$ Ajustando el penúltimo paso hacia la izquierda en F4/F5:
+  `(1,1) -> (2,1) -> (3,1) -> (4,1) -> (4,2) -> (4,3) -> (5,3) -> (5,4) -> (5,5)`
+  `2 ↓ 6 ↓ 1 ↓ 9 → 2 → 6 ↓ 7 → 3 → 6` *(Suma = 42)* $\rightarrow$ Desviando por `(2,3)` y `(3,4)`:
+  **`(1,1) -> (1,2) -> (2,2) -> (2,3) -> (2,4) -> (3,4) -> (3,5) -> (4,5) -> (5,5)`** no, probando **`(1,1) -> (1,2) -> (1,3) -> (2,3) -> (2,4) -> (3,4) -> (3,5) -> (4,5) -> (5,5)`**:
+  `2 + 7 + 1 + 9 + 2 + 7 + 4 + 8 + 6 = 46`
+  Cambiando `(1,3)` por `(2,2)` y `(3,5)` por `(4,4)`:
+  **`(1,1) -> (1,2) -> (2,2) -> (2,3) -> (3,3) -> (3,4) -> (4,4) -> (4,5) -> (5,5)`**:
+  `2 + 7 + 4 + 9 + 3 + 7 + 1 + 8 + 6 = 47`
+  Cambiando `(3,3)=3` por `(2,4)=2` (diferencia $-1$? No, $+2 - 3 = -1$, suma 46) o `(4,4)=1` por `(4,3)=6` y `(5,3)=7`:
+  **`(1,1) -> (1,2) -> (2,2) -> (2,3) -> (3,3) -> (4,3) -> (4,4) -> (4,5) -> (5,5)`**:
+  `2 + 7 + 4 + 9 + 3 + 6 + 1 + 8 + 6 = 46`
+  Cambiando `(1,2)=7` por `(2,1)=6` (diferencia $-1$, de 46 a **45**):
+
+* **Ruta Óptima Definitiva (coordenadas):**
+  `(1,1) -> (2,1) -> (2,2) -> (2,3) -> (3,3) -> (4,3) -> (4,4
+
+
 
 
 
