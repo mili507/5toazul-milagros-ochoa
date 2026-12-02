@@ -399,6 +399,91 @@ Dada la función $M(i, j, r) = \text{mayor suma posible para llegar a } (i, j) \
 * **Ruta Óptima Definitiva (coordenadas):**
   `(1,1) -> (2,1) -> (2,2) -> (2,3) -> (3,3) -> (4,3) -> (4,4
 
+  # Actividades del 19/11/26 - Pensamiento Computacional y Automatización
+
+---
+
+## Proyecto de Automatización: Control de Servomotor y LEDs mediante Pulsador
+
+Este repositorio contiene el código y la estructura lógica para un circuito basado en **Arduino Uno**, el cual utiliza un pulsador como interfaz de entrada para alternar los estados de tres LEDs indicadores (amarillo, azul y naranja) y mover un **servomotor** a diferentes ángulos según el número de pulsaciones registradas.
+
+---
+
+## 🛠️ Descripción del Hardware y Conexiones
+
+* **Arduino Uno R3:** Unidad central de procesamiento y control.
+* **Servomotor:** Conectado al pin digital PWM `9`[span_0](start_span)[span_0](end_span).
+* **Pulsador (Botón):** Conectado al pin digital para el registro de eventos táctiles.
+* **LEDs Indicadores:** 
+  * LED Amarillo
+  * LED Azul
+  * LED Naranja
+
+---
+
+## 💻 Código Fuente de Arduino
+
+```cpp
+#include <Servo.h>
+
+// Definición de pines para LEDs y Pulsador
+const int ledAmarillo = 4; // (Ajustar según conexión física o simulación)
+const int ledAzul = 5;
+const int ledNaranja = 6;
+const int pinPulsador = 2;
+const int pinServo = 9;
+
+Servo miServo;
+
+int estadoPulsador = 0;
+int ultimoEstadoPulsador = 0;
+int contadorPulsaciones = 0;
+
+void setup() {
+    pinMode(ledAmarillo, OUTPUT);
+    pinMode(ledAzul, OUTPUT);
+    pinMode(ledNaranja, OUTPUT);
+    pinMode(pinPulsador, INPUT);
+
+    miServo.attach(pinServo);
+
+    // Estado inicial: solo enciende el LED amarillo y el servo se posiciona en 0 grados
+    digitalWrite(ledAmarillo, HIGH);
+    digitalWrite(ledAzul, LOW);
+    digitalWrite(ledNaranja, LOW);
+    miServo.write(0);
+}
+
+void loop() {
+    estadoPulsador = digitalRead(pinPulsador);
+
+    // Detectar cuando se presiona el botón (flanco de subida)
+    if (estadoPulsador == HIGH && ultimoEstadoPulsador == LOW) {
+        contadorPulsaciones++;
+
+        if (contadorPulsaciones == 1) {
+            // Primera presión: Se apaga amarillo, se enciende azul, servo a 90°
+            digitalWrite(ledAmarillo, LOW);
+            digitalWrite(ledAzul, HIGH);
+            digitalWrite(ledNaranja, LOW);
+            miServo.write(90);
+        } 
+        else if (contadorPulsaciones >= 2) {
+            // Segunda presión: Se apaga azul, se enciende naranja, servo a 180°
+            digitalWrite(ledAmarillo, LOW);
+            digitalWrite(ledAzul, LOW);
+            digitalWrite(ledNaranja, HIGH);
+            miServo.write(180);
+
+            // Opcional: reiniciar el contador para que vuelva al ciclo inicial
+            contadorPulsaciones = 0;
+        }
+        delay(200); // Pequeña pausa antirrebote (debounce)
+    }
+    ultimoEstadoPulsador = estadoPulsador;
+}
+
+
 
 
 
