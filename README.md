@@ -1,3 +1,4 @@
+
 # 5toazul-milagros-ochoa
 Pensamiento computacional clase del 24/09/26 creación de GitHub
 clase de octubre 1
@@ -482,8 +483,14 @@ void loop() {
     }
     ultimoEstadoPulsador = estadoPulsador;
 }
+```
 
 
+<img width="1180" height="820" alt="IMG_7091" src="https://github.com/user-attachments/assets/6ebed4b4-46f5-4e5d-b9cb-4f9ca1f71009" />
+<img width="1180" height="820" alt="IMG_7090" src="https://github.com/user-attachments/assets/f018645d-eff9-476b-aa7e-5bb9780ab8c1" />
+<img width="1180" height="820" alt="IMG_7089" src="https://github.com/user-attachments/assets/60cab394-4714-4b2a-9cc6-8dcaf061f8f6" />
+<img width="1180" height="820" alt="IMG_7088" src="https://github.com/user-attachments/assets/72c04a7c-a6f1-4cbb-a481-95411d6b4a7e" />
+<img width="4032" height="3024" alt="IMG_7086" src="https://github.com/user-attachments/assets/b2a17569-1ad1-44ca-ac78-e1739e59639c" />
 
 
 
