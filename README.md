@@ -493,7 +493,10 @@ void loop() {
 <img width="4032" height="3024" alt="IMG_7086" src="https://github.com/user-attachments/assets/b2a17569-1ad1-44ca-ac78-e1739e59639c" />
 
 <img width="485" height="82" alt="image" src="https://github.com/user-attachments/assets/e546b8b3-7608-4f5b-8f74-5bd6dac1edc1" />
+
+
 tomar fotos de las actividades 
+
 ser más puntual a la hora de hacer commit 
 
 
